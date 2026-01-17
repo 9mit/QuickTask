@@ -248,24 +248,3 @@ Import `QuickTask.postman_collection.json` into Postman to test all endpoints.
 5. **Rate Limiting**: Not implemented (recommended for production)
 
 ---
-
-## 🔮 Future Improvements
-
-- [ ] Email verification for registration
-- [ ] Password reset functionality
-- [ ] Task sharing between users
-- [ ] Real-time updates with WebSockets
-- [ ] Push notifications for due dates
-- [ ] Export tasks as CSV/PDF
-- [ ] Dark mode toggle
-- [ ] Docker containerization
-- [ ] CI/CD pipeline
-- [ ] Unit and integration tests
-
----
-
-## 📄 License
-
-MIT License - feel free to use this project for learning or production.
-
-
