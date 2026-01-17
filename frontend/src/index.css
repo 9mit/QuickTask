@@ -1,0 +1,449 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   QUICKTASK - PREMIUM DESIGN SYSTEM
+   Award-winning UI/UX Implementation
+   ============================================ */
+
+/* Custom base styles */
+@layer base {
+  * {
+    @apply border-gray-800;
+  }
+
+  body {
+    @apply bg-dark-500 text-gray-100 font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(217, 70, 239, 0.1), transparent);
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold text-white tracking-tight;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Better focus styles */
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-dark-400;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+
+  /* ============ BUTTONS ============ */
+  .btn {
+    @apply relative px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-300 ease-out focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-dark-400 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none active:scale-[0.98] overflow-hidden;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-primary-500 via-primary-600 to-primary-500 bg-[length:200%_100%] bg-left text-white hover:bg-right hover:shadow-2xl hover:shadow-primary-500/30 focus:ring-primary-500;
+    transition: background-position 0.5s, box-shadow 0.3s, transform 0.2s;
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full;
+    transition: transform 0.6s;
+  }
+
+  .btn-primary:hover::before {
+    @apply translate-x-full;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white/5 text-gray-200 border border-white/10 backdrop-blur-sm hover:bg-white/10 hover:border-white/20 hover:text-white focus:ring-gray-500;
+  }
+
+  .btn-danger {
+    @apply btn bg-gradient-to-r from-red-500 to-rose-600 text-white hover:shadow-2xl hover:shadow-red-500/30 focus:ring-red-500;
+  }
+
+  .btn-success {
+    @apply btn bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:shadow-2xl hover:shadow-emerald-500/30 focus:ring-emerald-500;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-gray-400 hover:text-white hover:bg-white/5;
+  }
+
+  /* ============ INPUTS ============ */
+  .input {
+    @apply w-full px-4 py-3.5 rounded-xl bg-white/5 backdrop-blur-sm border border-white/10 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500/50 focus:bg-white/10 transition-all duration-300;
+  }
+
+  .input-error {
+    @apply input border-red-500/50 focus:ring-red-500/50 focus:border-red-500/50 bg-red-500/5;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-gray-400 mb-2 tracking-wide;
+  }
+
+  /* ============ CARDS ============ */
+  .card {
+    @apply relative bg-white/[0.03] backdrop-blur-xl rounded-2xl border border-white/[0.08] shadow-2xl shadow-black/20 overflow-hidden;
+  }
+
+  .card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent pointer-events-none;
+  }
+
+  .card-header {
+    @apply px-6 py-5 border-b border-white/[0.06];
+  }
+
+  .card-body {
+    @apply p-6 relative;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-500 ease-out hover:bg-white/[0.05] hover:border-white/[0.15] hover:shadow-3xl hover:shadow-primary-500/10 hover:-translate-y-1;
+  }
+
+  /* ============ GLASS PANELS ============ */
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-2xl border border-white/[0.08] rounded-2xl shadow-2xl;
+  }
+
+  .glass-strong {
+    @apply bg-white/[0.08] backdrop-blur-3xl border border-white/[0.12] rounded-2xl shadow-2xl;
+  }
+
+  /* ============ BADGES ============ */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase border backdrop-blur-sm transition-all duration-300;
+  }
+
+  .badge-low {
+    @apply badge bg-emerald-500/10 text-emerald-400 border-emerald-500/20 shadow-lg shadow-emerald-500/10;
+  }
+
+  .badge-medium {
+    @apply badge bg-amber-500/10 text-amber-400 border-amber-500/20 shadow-lg shadow-amber-500/10;
+  }
+
+  .badge-high {
+    @apply badge bg-red-500/10 text-red-400 border-red-500/20 shadow-lg shadow-red-500/10;
+  }
+
+  .badge-todo {
+    @apply badge bg-gray-500/10 text-gray-400 border-gray-500/20;
+  }
+
+  .badge-progress {
+    @apply badge bg-primary-500/10 text-primary-400 border-primary-500/20 shadow-lg shadow-primary-500/10;
+  }
+
+  .badge-completed {
+    @apply badge bg-emerald-500/10 text-emerald-400 border-emerald-500/20 shadow-lg shadow-emerald-500/10;
+  }
+
+  /* ============ STAT CARDS ============ */
+  .stat-card {
+    @apply card p-6 relative overflow-hidden;
+  }
+
+  .stat-card::after {
+    content: '';
+    @apply absolute -top-12 -right-12 w-32 h-32 rounded-full opacity-20 blur-2xl transition-all duration-500 group-hover:opacity-40 group-hover:scale-150;
+  }
+
+  .stat-card.stat-primary::after {
+    @apply bg-primary-500;
+  }
+
+  .stat-card.stat-success::after {
+    @apply bg-emerald-500;
+  }
+
+  .stat-card.stat-warning::after {
+    @apply bg-amber-500;
+  }
+
+  .stat-card.stat-danger::after {
+    @apply bg-red-500;
+  }
+
+  /* ============ NAVIGATION ============ */
+  .nav-link {
+    @apply relative px-4 py-2.5 rounded-xl font-medium text-sm text-gray-400 transition-all duration-300 hover:text-white hover:bg-white/5;
+  }
+
+  .nav-link.active {
+    @apply text-white bg-white/10;
+  }
+
+  .nav-link.active::before {
+    content: '';
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-0.5 bg-gradient-to-r from-primary-500 to-accent-500 rounded-full;
+  }
+}
+
+/* Custom utility styles */
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-400 via-purple-400 to-accent-400;
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-200;
+  }
+
+  .bg-gradient-radial {
+    background: radial-gradient(circle at center, var(--tw-gradient-stops));
+  }
+
+  /* Custom shadows */
+  .shadow-glow {
+    box-shadow: 0 0 40px -10px rgba(14, 165, 233, 0.3);
+  }
+
+  .shadow-glow-accent {
+    box-shadow: 0 0 40px -10px rgba(217, 70, 239, 0.3);
+  }
+
+  .shadow-3xl {
+    box-shadow: 0 35px 60px -15px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Scrollbar */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Animated gradient border */
+  .border-gradient {
+    position: relative;
+    background: linear-gradient(var(--dark-400), var(--dark-400)) padding-box,
+      linear-gradient(135deg, #0ea5e9, #d946ef, #0ea5e9) border-box;
+    border: 2px solid transparent;
+  }
+
+  /* Floating animation */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Pulse glow */
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(14, 165, 233, 0.3);
+    }
+
+    50% {
+      box-shadow: 0 0 40px rgba(14, 165, 233, 0.6);
+    }
+  }
+
+  /* Shimmer effect */
+  .animate-shimmer {
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
+  }
+}
+
+/* ============ ANIMATIONS ============ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+.animate-slide-down {
+  animation: slideDown 0.5s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.4s ease-out;
+}
+
+/* Staggered animations */
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+.stagger-4 {
+  animation-delay: 0.4s;
+}
+
+/* ============ TOAST CUSTOMIZATION ============ */
+.Toastify__toast {
+  @apply bg-dark-200/95 backdrop-blur-xl border border-white/10 text-white rounded-2xl shadow-2xl !important;
+}
+
+.Toastify__toast-body {
+  @apply text-gray-100 font-medium !important;
+}
+
+.Toastify__progress-bar {
+  @apply bg-gradient-to-r from-primary-500 to-accent-500 !important;
+}
+
+.Toastify__close-button {
+  @apply text-gray-400 hover:text-white transition-colors !important;
+}
+
+/* Toast variants */
+.Toastify__toast--success {
+  @apply border-emerald-500/20 !important;
+}
+
+.Toastify__toast--error {
+  @apply border-red-500/20 !important;
+}
+
+/* ============ CUSTOM SELECTIONS ============ */
+::selection {
+  @apply bg-primary-500/30 text-white;
+}
+
+/* ============ LOADING SKELETON ============ */
+.skeleton {
+  @apply bg-white/5 rounded-lg animate-pulse;
+}
+
+.skeleton-text {
+  @apply skeleton h-4 w-full;
+}
+
+.skeleton-circle {
+  @apply skeleton rounded-full;
+}
